@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 2 – CSS Styling &amp; Interactive Image Gallery | Skill Nexis Internship</title>
+
+  <!-- Custom Fonts (Practice Q1): Space Grotesk for headings, Plus Jakarta Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- 1. EXTERNAL CSS: Primary application stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 2. INTERNAL CSS EXAMPLE: Rules placed inside a <style> tag in <head> -->
+  <style>
+    /* Internal CSS demonstrates styling a dedicated banner inside the HTML document */
+    .internal-css-callout {
+      background-color: #eef2ff;
+      border-left: 4px solid #4338ca;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.25rem;
+      color: #1e1b4b;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .internal-css-callout strong {
+      color: #312e81;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a class="skip-link" href="#gallery">Skip to Interactive Gallery</a>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand-logo" aria-label="Skill Nexis Week 2 Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Skill Nexis &middot; Week 2</span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#gallery" class="nav-link">Image Gallery</a></li>
+          <li><a href="#css-q1" class="nav-link">Fonts &amp; Box Model</a></li>
+          <li><a href="#css-q2" class="nav-link">Flexbox Center</a></li>
+          <li><a href="#css-q3" class="nav-link">CSS Grid</a></li>
+          <li><a href="#css-q4" class="nav-link">Hover States</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <!-- 3. INLINE CSS EXAMPLE: style attribute applied directly on this HTML element -->
+        <span
+          class="hero-badge"
+          style="background-color: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe;"
+        >
+          Skill Nexis Web Development &middot; Week 2 Assignment
+        </span>
+
+        <h1 class="hero-title">CSS Layout Mastery &amp; Interactive Image Gallery</h1>
+        <p class="hero-subtitle">
+          A hands-on Week 2 showcase built with semantic HTML5, modern CSS3 (External, Internal &amp;
+          Inline styles, Selectors, Box Model, Flexbox, and Responsive Grid), and Vanilla JavaScript
+          DOM event handling.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#gallery" class="btn btn-primary">Explore 8-Image Gallery</a>
+          <a href="#css-q1" class="btn btn-secondary">Inspect CSS Practice Set</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== JS ASSIGNMENT 1: INTERACTIVE IMAGE GALLERY ==================== -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">JavaScript Assignment 1 &middot; DOM &amp; Events</span>
+          <h2 class="section-title">Interactive Image Gallery</h2>
+          <p class="section-description">
+            Hover over any of the 8 photographs for a smooth lift-and-zoom effect. Click any card to
+            open it inside the centered lightbox modal with keyboard and button navigation.
+          </p>
+        </div>
+
+        <!-- 8-Image Responsive Gallery Grid -->
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Image 1 -->
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-index="0"
+              aria-label="Open Alpine Sunrise Reflections in lightbox"
+            >
+              <div class="gallery-image-wrap">
+                <img
+                  src="assets/images/gallery-01.jpg"
+                  alt="Misty alpine mountain peaks at golden sunrise reflected on a calm lake"
+                  class="gallery-img"
+                />
+                <span class="gallery-overlay" aria-hidden="true">View Larger</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <h3 class="gallery-item-title">Alpine Sunrise Reflections</h3>
+                <p class="gallery-item-subtitle">Mountain Lake &middot; Golden Hour</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Image 2 -->
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-index="1"
+              aria-label="Open Modern Museum Pavilion in lightbox"
+            >
+              <div class="gallery-image-wrap">
+                <img
+                  src="assets/images/gallery-02.jpg"
+                  alt="Minimalist glass and concrete museum pavilion with warm geometric sunlight shadows"
+                  class="gallery-img"
+                />
+                <span class="gallery-overlay" aria-hidden="true">View Larger</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <h3 class="gallery-item-title">Modern Museum Pavilion</h3>
+                <p class="gallery-item-subtitle">Minimalist Architecture &middot; Light &amp; Shadow</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Image 3 -->
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-index="2"
+              aria-label="Open Twilight Sea Cliffs in lightbox"
+            >
+              <div class="gallery-image-wrap">
+                <img
+                  src="assets/images/gallery-03.jpg"
+                  alt="Dramatic rugged sea cliffs and turquoise ocean waves crashing at dusk"
+                  class="gallery-img"
+                />
+                <span class="gallery-overlay" aria-hidden="true">View Larger</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <h3 class="gallery-item-title">Twilight Sea Cliffs</h3>
+                <p class="gallery-item-subtitle">Coastal Horizon &middot; Amber Dusk</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Image 4 -->
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-index="3"
+              aria-label="Open Kyoto Bamboo Sanctuary in lightbox"
+            >
+              <div class="gallery-image-wrap">
+                <img
+                  src="assets/images/gallery-04.jpg"
+                  alt="Tranquil Japanese bamboo forest path bathed in emerald morning sunlight beams"
+                  class="gallery-img"
+                />
+                <span class="gallery-overlay" aria-hidden="true">View Larger</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <h3 class="gallery-item-title">Kyoto Bamboo Sanctuary</h3>
+                <p class="gallery-item-subtitle">Forest Canopy &middot; Morning Beams</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Image 5 -->
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-index="4"
+              aria-label="Open Sahara Golden Dunes in lightbox"
+            >
+              <div class="gallery-image-wrap">
+                <img
+                  src="assets/images/gallery-05.jpg"
+                  alt="Sweeping Sahara desert sand dunes at sunset with sculptural shadows"
+                  class="gallery-img"
+                />
+                <span class="gallery-overlay" aria-hidden="true">View Larger</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <h3 class="gallery-item-title">Sahara Golden Dunes</h3>
+                <p class="gallery-item-subtitle">Desert Ridges &middot; Terracotta Sunset</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Image 6 -->
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-index="5"
+              aria-label="Open Nordic Aurora Fjord in lightbox"
+            >
+              <div class="gallery-image-wrap">
+                <img
+                  src="assets/images/gallery-06.jpg"
+                  alt="Emerald and violet Aurora Borealis glowing over a snow-dusted Nordic cabin and fjord"
+                  class="gallery-img"
+                />
+                <span class="gallery-overlay" aria-hidden="true">View Larger</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <h3 class="gallery-item-title">Nordic Aurora Fjord</h3>
+                <p class="gallery-item-subtitle">Arctic Night &middot; Northern Lights</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Image 7 -->
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-index="6"
+              aria-label="Open Rainy Tokyo Lanterns in lightbox"
+            >
+              <div class="gallery-image-wrap">
+                <img
+                  src="assets/images/gallery-07.jpg"
+                  alt="Rainy twilight Tokyo alleyway reflecting colorful neon lanterns on wet cobblestones"
+                  class="gallery-img"
+                />
+                <span class="gallery-overlay" aria-hidden="true">View Larger</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <h3 class="gallery-item-title">Rainy Tokyo Lanterns</h3>
+                <p class="gallery-item-subtitle">Urban Street &middot; Twilight Reflections</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <!-- Image 8 -->
+          <figure class="gallery-card">
+            <button
+              type="button"
+              class="gallery-trigger"
+              data-index="7"
+              aria-label="Open Autumn Cascade Macro in lightbox"
+            >
+              <div class="gallery-image-wrap">
+                <img
+                  src="assets/images/gallery-08.jpg"
+                  alt="Vibrant autumn maple leaves on mossy rocks in front of a soft silky forest waterfall"
+                  class="gallery-img"
+                />
+                <span class="gallery-overlay" aria-hidden="true">View Larger</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <h3 class="gallery-item-title">Autumn Cascade Macro</h3>
+                <p class="gallery-item-subtitle">Woodland Stream &middot; Maple Foliage</p>
+              </figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CSS PRACTICE Q1: BACKGROUND, FONTS, SELECTORS & BOX MODEL ==================== -->
+    <section id="css-q1" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">CSS Practice Question 1</span>
+          <h2 class="section-title">Background Color, Custom Fonts &amp; Box Model</h2>
+          <p class="section-description">
+            Demonstrating custom font pairings, cohesive webpage background color, CSS selectors, the
+            three ways to apply CSS (Inline, Internal, External), and the CSS Box Model.
+          </p>
+        </div>
+
+        <div class="q1-layout">
+          <!-- Left Card: Typography, Colors & CSS Methods -->
+          <article class="panel-card">
+            <h3>Typography, Color Palette &amp; CSS Methods</h3>
+            <p class="panel-copy">
+              The page uses a soft slate-tinted background (<code>#f2f5fb</code>) layered with subtle
+              ambient gradients, paired with <strong>Space Grotesk</strong> for crisp geometric
+              headings and <strong>Plus Jakarta Sans</strong> for comfortable body readability.
+            </p>
+
+            <!-- Color Swatches -->
+            <div class="swatch-row" aria-label="Color palette swatches">
+              <div class="swatch-item">
+                <span class="swatch-dot swatch-bg" aria-hidden="true"></span>
+                <span>Page BG <code>#f2f5fb</code></span>
+              </div>
+              <div class="swatch-item">
+                <span class="swatch-dot swatch-primary" aria-hidden="true"></span>
+                <span>Indigo <code>#4338ca</code></span>
+              </div>
+              <div class="swatch-item">
+                <span class="swatch-dot swatch-accent" aria-hidden="true"></span>
+                <span>Teal <code>#0d9488</code></span>
+              </div>
+              <div class="swatch-item">
+                <span class="swatch-dot swatch-ink" aria-hidden="true"></span>
+                <span>Ink <code>#0f172a</code></span>
+              </div>
+            </div>
+
+            <!-- Inline CSS Demo Pill -->
+            <p class="method-label-row">
+              <strong>3 CSS Methods:</strong>
+              <span class="method-chip">External (<code>style.css</code>)</span>
+              <span class="method-chip">Internal (<code>&lt;style&gt;</code>)</span>
+              <!-- INLINE CSS EXAMPLE 2: Direct style attribute on an inline highlight -->
+              <span
+                style="display: inline-block; background-color: #ccfbf1; color: #115e59; border: 1px solid #99f6e4; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;"
+              >
+                Inline (<code>style="..."</code>)
+              </span>
+            </p>
+
+            <!-- Internal CSS Styled Callout (defined in <head> <style>) -->
+            <div class="internal-css-callout">
+              <strong>Internal CSS Callout:</strong> This box is styled directly by the
+              <code>&lt;style&gt;</code> block inside <code>&lt;head&gt;</code>, while the rest of
+              the site layout comes from the external <code>style.css</code> file.
+            </div>
+          </article>
+
+          <!-- Right Card: Visual CSS Box Model Demonstration -->
+          <article class="panel-card">
+            <h3>CSS Box Model Breakdown</h3>
+            <p class="panel-copy">
+              Every element is a rectangular box made of <strong>margin</strong>,
+              <strong>border</strong>, <strong>padding</strong>, and <strong>content</strong>,
+              unified with <code>box-sizing: border-box</code>.
+            </p>
+
+            <div class="box-model-diagram" aria-label="CSS Box Model visual demonstration">
+              <div class="bm-layer bm-margin">
+                <span class="bm-label">margin: 16px</span>
+                <div class="bm-layer bm-border">
+                  <span class="bm-label">border: 3px solid #4338ca</span>
+                  <div class="bm-layer bm-padding">
+                    <span class="bm-label">padding: 20px</span>
+                    <div class="bm-content">
+                      <strong>Content Box</strong>
+                      <span>Readable text, crisp spacing &amp; controlled width</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CSS PRACTICE Q2: FLEXBOX CENTERING ==================== -->
+    <section id="css-q2" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">CSS Practice Question 2</span>
+          <h2 class="section-title">Flexbox Horizontal &amp; Vertical Centering</h2>
+          <p class="section-description">
+            The stage container below has an explicit height and uses
+            <code>display: flex</code>, <code>justify-content: center</code>, and
+            <code>align-items: center</code> to keep its content centered on both axes.
+          </p>
+        </div>
+
+        <!-- Dedicated Flexbox Centering Container -->
+        <div class="flex-demo-stage">
+          <div class="flex-demo-card">
+            <span class="flex-axis-badge">display: flex</span>
+            <h3>Perfectly Centered with Flexbox</h3>
+            <p>
+              Horizontally centered via <code>justify-content: center</code> and vertically centered
+              via <code>align-items: center</code> inside a <code>380px</code> tall responsive stage.
+            </p>
+            <div class="flex-pill-group">
+              <span class="flex-pill">justify-content: center</span>
+              <span class="flex-pill">align-items: center</span>
+              <span class="flex-pill">flex-direction: column</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CSS PRACTICE Q3: RESPONSIVE 3-COLUMN CSS GRID ==================== -->
+    <section id="css-q3" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">CSS Practice Question 3</span>
+          <h2 class="section-title">Responsive 3-Column CSS Grid</h2>
+          <p class="section-description">
+            Displays <strong>3 equal columns</strong> on desktop (<code>repeat(3, 1fr)</code>),
+            adapts to <strong>2 columns</strong> on tablet via media queries, and stacks cleanly into
+            <strong>1 column</strong> on mobile.
+          </p>
+        </div>
+
+        <div class="grid-demo">
+          <article class="grid-card">
+            <span class="grid-step">01</span>
+            <h3>CSS Selectors</h3>
+            <p>
+              Combines element, class, ID, descendant, attribute, and pseudo-class selectors to
+              target UI components cleanly without clutter.
+            </p>
+          </article>
+
+          <article class="grid-card">
+            <span class="grid-step">02</span>
+            <h3>Colors &amp; Contrast</h3>
+            <p>
+              Uses harmonious slate, indigo, and teal tokens with high-contrast text ratios for
+              accessible, polished interfaces.
+            </p>
+          </article>
+
+          <article class="grid-card">
+            <span class="grid-step">03</span>
+            <h3>Custom Web Fonts</h3>
+            <p>
+              Pairs Space Grotesk headings with Plus Jakarta Sans body copy, tuned with clear
+              line-heights and letter-spacing.
+            </p>
+          </article>
+
+          <article class="grid-card">
+            <span class="grid-step">04</span>
+            <h3>Box Model Sizing</h3>
+            <p>
+              Consistent margins, borders, and internal card padding keep rhythm predictable across
+              every viewport width.
+            </p>
+          </article>
+
+          <article class="grid-card">
+            <span class="grid-step">05</span>
+            <h3>Flexbox Alignment</h3>
+            <p>
+              Powers the navigation bar, action button groups, and the dedicated two-axis centered
+              showcase container.
+            </p>
+          </article>
+
+          <article class="grid-card">
+            <span class="grid-step">06</span>
+            <h3>Responsive Grid</h3>
+            <p>
+              Uses <code>gap: 1.5rem</code> and CSS media queries to transition smoothly from 3
+              columns to 2 columns to 1 column.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CSS PRACTICE Q4: HOVER EFFECTS FOR BUTTONS & LINKS ==================== -->
+    <section id="css-q4" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">CSS Practice Question 4</span>
+          <h2 class="section-title">Button &amp; Link Hover Transitions</h2>
+          <p class="section-description">
+            Interactive controls featuring smooth CSS <code>transition</code> properties, clear
+            visual hover feedback, pointer cursors, and visible keyboard <code>:focus-visible</code>
+            outlines.
+          </p>
+        </div>
+
+        <div class="hover-showcase-grid">
+          <div class="panel-card">
+            <h3>Button Hover &amp; Focus States</h3>
+            <p class="panel-copy">
+              Hover or tab through these buttons to see color shifts, subtle elevation, and focus
+              rings in action.
+            </p>
+            <div class="button-demo-row">
+              <button type="button" class="btn btn-primary">Primary Lift Button</button>
+              <button type="button" class="btn btn-outline">Outline Fill Button</button>
+              <button type="button" class="btn btn-accent">Teal Glow Pill</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Link Hover &amp; Focus Effects</h3>
+            <p class="panel-copy">
+              Styled anchor links with animated underlines, sliding arrow indicators, and highlight
+              pill transitions.
+            </p>
+            <ul class="link-demo-list">
+              <li>
+                <a href="#gallery" class="demo-link link-underline">
+                  Animated Underline &rarr; Jump to Gallery
+                </a>
+              </li>
+              <li>
+                <a href="#css-q2" class="demo-link link-arrow">
+                  <span>Sliding Arrow Link &rarr; Flexbox Stage</span>
+                  <span class="arrow-icon" aria-hidden="true">&#8594;</span>
+                </a>
+              </li>
+              <li>
+                <a href="#css-q3" class="demo-link link-pill">
+                  Highlight Pill Link &rarr; 3-Column Grid
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Skill Nexis Internship &middot; Week 2</strong> &mdash; Built with HTML5, CSS3 &amp;
+        Vanilla JavaScript.
+      </p>
+      <a href="#top" class="demo-link link-underline">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL (JS ASSIGNMENT 1) ==================== -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="lightbox-dialog">
+      <button
+        type="button"
+        id="lightbox-close"
+        class="lightbox-close"
+        aria-label="Close image lightbox"
+      >
+        &times;
+      </button>
+
+      <div class="lightbox-stage">
+        <button
+          type="button"
+          id="lightbox-prev"
+          class="lightbox-nav lightbox-prev"
+          aria-label="Previous image"
+        >
+          &#10094;
+        </button>
+
+        <figure class="lightbox-figure">
+          <img id="lightbox-image" src="" alt="" class="lightbox-img" />
+          <figcaption class="lightbox-meta">
+            <div>
+              <h3 id="lightbox-title" class="lightbox-title"></h3>
+              <p id="lightbox-caption" class="lightbox-caption"></p>
+            </div>
+            <span id="lightbox-counter" class="lightbox-counter">1 / 8</span>
+          </figcaption>
+        </figure>
+
+        <button
+          type="button"
+          id="lightbox-next"
+          class="lightbox-nav lightbox-next"
+          aria-label="Next image"
+        >
+          &#10095;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Vanilla JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
